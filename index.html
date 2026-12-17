@@ -1,516 +1,690 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Адвент-календарь</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#07130f" />
+<title>Рождественский календарь 🎄</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Christmas+Script+Air&family=Marck+Script&display=swap" rel="stylesheet">
 <style>
-  * {
-    box-sizing: border-box;
+:root{
+  --gold:#f0c674;
+  --gold-soft:#e8d5a8;
+  --cream:#f6efe3;
+  --red:#c4544a;
+  --stroke:rgba(240,198,116,.25);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh;
+  font-family:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size:17px;
+  color:var(--cream);
+  background-color:#07130f;
+  background-image:url('christmassss.jpg');
+  background-position:center top;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:scroll;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(240,198,116,.10), transparent 22%),
+    radial-gradient(circle at 84% 12%, rgba(196,84,74,.10), transparent 20%),
+    radial-gradient(circle at 70% 78%, rgba(143,214,180,.08), transparent 24%),
+    radial-gradient(circle at 22% 86%, rgba(240,198,116,.07), transparent 20%);
+  filter:blur(6px);
+}
+@media (max-width:767px){
+  body{
+    background-image:url('mn.jpg');
+    background-position:center top;
   }
+}
 
-  body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-    color: #222;
-    background: #243b30 url('christmassss.jpg') center top / cover no-repeat;
-    min-height: 100vh;
-  }
+.wrap{
+  position:relative; z-index:3;
+  max-width:980px; margin:0 auto;
+  padding:60px 20px 90px;
+}
 
-  @media (max-width: 767px) {
-    body {
-      background-image: url('mn.jpg');
-    }
-  }
+/* Шапка */
+.hero{text-align:center; margin-bottom:42px}
+.hero__title{
+  font-weight:700; font-size:clamp(28px,6.2vw,50px);
+  line-height:1.12; margin:0 0 14px;
+  font-family:'Christmas Script Air', cursive;
+  color:var(--gold);
+}
+.hero__sign{
+  font-family:'Christmas Script Air', cursive;
+  font-size:clamp(32px,6vw,42px);
+  font-weight:700;
+  color:var(--gold-soft); margin:0 0 18px;
+  opacity:.95;
+}
 
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 40px 15px 60px;
-  }
+/* Дата */
+.countdown-block{display:flex; flex-direction:column; align-items:center; gap:12px; margin:0 0 50px}
+.countdown{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+.cd-box{text-align:center}
+.cd-num{
+  font-family:'Playfair Display', Georgia, serif;
+  display:block; font-size:26px; font-weight:700; color:var(--gold); line-height:1;
+  letter-spacing:.02em;
+}
 
-  header {
-    text-align: center;
-    color: #fff;
-    margin-bottom: 30px;
-  }
+/* Сетка календаря */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(160px,1fr));
+  gap:14px;
+}
+@media (min-width:1024px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
+.card{
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column; justify-content:space-between;
+  min-height:158px; padding:18px 16px 16px;
+  border-radius:22px; cursor:pointer;
+  font-family:inherit; color:inherit; text-align:center;
+  border:1px solid var(--stroke);
+  background:linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:transform .28s cubic-bezier(.2,.8,.3,1), box-shadow .28s, border-color .28s;
+}
+.card:hover{transform:translateY(-5px); border-color:rgba(240,198,116,.5)}
 
-  header h1 {
-    margin: 0 0 8px;
-    font-size: 32px;
-  }
+.card__day{
+  font-family:'Playfair Display', Georgia, serif;
+  font-size:37px; font-weight:700; line-height:1; color:#fff7e8;
+}
+.card__mon{font-size:11px; letter-spacing:.22em; text-transform:uppercase; opacity:.5; display:block; margin-top:5px}
+.card__gift{font-size:27px; line-height:1; margin:14px 0 10px}
+.card__cap{font-size:12px; letter-spacing:.12em; text-transform:uppercase; opacity:.65}
 
-  header p {
-    margin: 0;
-    font-size: 16px;
-    opacity: 0.9;
-  }
+.card.is-locked{opacity:.62}
+.card.is-locked .card__gift{filter:grayscale(1); opacity:.7}
+.card.is-unlocked{
+  border-color:rgba(240,198,116,.55);
+  box-shadow:0 0 0 1px rgba(240,198,116,.12), 0 18px 50px -26px rgba(240,198,116,.95);
+}
+.card.is-opened{border-color:rgba(143,214,180,.45)}
+.card.is-opened .card__gift{filter:none}
+.card.is-today{animation:cardGlow 2.8s ease-in-out infinite}
+@keyframes cardGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(240,198,116,.12), 0 18px 50px -26px rgba(240,198,116,.9)}
+  50%{box-shadow:0 0 0 2px rgba(240,198,116,.35), 0 22px 60px -22px rgba(240,198,116,1)}
+}
+.card__badge{
+  position:absolute; top:12px; right:12px;
+  font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; font-weight:700;
+  background:var(--gold); color:#3a2a08;
+  padding:4px 9px; border-radius:999px;
+}
+.card.is-shake{animation:shake .45s}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-7px)}
+  40%{transform:translateX(7px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
 
-  .today {
-    text-align: center;
-    color: #fff;
-    margin-bottom: 25px;
-    font-size: 18px;
-  }
+/* Модалка */
+.modal{
+  position:fixed; inset:0; z-index:60; display:none;
+  align-items:center; justify-content:center; padding:18px;
+}
+.modal.is-open{display:flex}
+.modal__backdrop{
+  position:absolute; inset:0;
+  background:rgba(3,10,8,.8);
+  backdrop-filter:blur(7px);
+  -webkit-backdrop-filter:blur(7px);
+  animation:fade .3s ease;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal__box{
+  position:relative; width:min(680px,100%); max-height:88vh; overflow-y:auto;
+  border-radius:28px; padding:clamp(20px,4.5vw,38px);
+  background:linear-gradient(170deg,#132b21 0%, #0b1c16 55%, #0a1712 100%);
+  border:1px solid rgba(240,198,116,.32);
+  box-shadow:0 50px 120px -40px #000, inset 0 1px 0 rgba(255,255,255,.07);
+  animation:pop .38s cubic-bezier(.2,.9,.3,1.15);
+  scrollbar-width:thin; scrollbar-color:rgba(240,198,116,.4) transparent;
+}
+.modal__box::-webkit-scrollbar{width:6px}
+.modal__box::-webkit-scrollbar-thumb{background:rgba(240,198,116,.35); border-radius:99px}
+@keyframes pop{
+  from{opacity:0; transform:translateY(24px) scale(.96)}
+  to{opacity:1; transform:none}
+}
+.modal__close{
+  position:absolute; top:14px; right:16px; z-index:3;
+  width:38px; height:38px; border-radius:50%;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+  color:var(--cream); font-size:22px; line-height:1; cursor:pointer;
+  transition:.2s; font-family:inherit;
+}
+.modal__close:hover{background:rgba(240,198,116,.18); border-color:var(--gold); transform:rotate(90deg)}
 
-  .calendar {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 14px;
-  }
+.m-head{margin:0 0 4px}
+.chip{
+  display:inline-block; font-size:11.5px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--gold); border:1px solid rgba(240,198,116,.35);
+  padding:6px 13px; border-radius:999px; margin-bottom:16px;
+}
+.m-title{
+  font-family:'Playfair Display', Georgia, serif;
+  font-size:clamp(23px,4.8vw,31px); font-weight:700; margin:0 0 4px;
+  color:#fff8ea; line-height:1.2;
+}
 
-  .card {
-    background: #fff;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 16px 12px;
-    text-align: center;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background-color 0.15s;
-  }
+/* Письмо — тёмно-зелёный фон и зарезервированное место */
+.letter{
+  min-height:160px;
+  margin:20px 0 24px;
+  padding:22px 20px;
+  border-radius:18px;
+  background:#0b1a14;
+  border:1px solid rgba(240,198,116,.25);
+  color:var(--cream);
+  font-family:'Cormorant Garamond', Georgia, serif;
+  font-size:18px;
+  line-height:1.75;
+}
+.letter p{margin:0 0 15px}
+.letter p:last-child{margin-bottom:0}
 
-  .card:hover {
-    background: #f2f6f3;
-  }
+.letter__sign{
+  font-family:'Marck Script', cursive;
+  font-size:23px;
+  text-align:right;
+  color:var(--gold-soft);
+  margin-top:24px;
+}
 
-  .card.locked {
-    background: #d9d9d9;
-    color: #666;
-  }
+/* Подарок */
+.gift-zone{margin-top:6px}
+.gift-reveal{
+  border-radius:20px; padding:26px 22px; text-align:center;
+  background:rgba(11,26,20,.75);
+  border:1px solid rgba(240,198,116,.35);
+  animation:pop .5s cubic-bezier(.2,.9,.3,1.2);
+}
+.gift-reveal__emoji{font-size:44px; display:block; margin-bottom:12px}
+.gift-reveal__label{
+  font-size:11.5px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--gold); opacity:.85; margin:0 0 12px;
+}
+.gift-reveal__text{
+  margin:0; font-size:16.5px; line-height:1.75; color:#f3ead9;
+}
 
-  .card.opened {
-    border-color: #2e7d32;
-  }
+/* Эмоции */
+.emo{
+  margin-top:26px; padding-top:24px;
+  border-top:1px dashed rgba(240,198,116,.25);
+  animation:pop .5s ease;
+}
+.emo__title{font-size:18.5px; margin:0 0 8px; color:#fff6e3; font-weight:700}
+.emo__hint{font-size:14px; line-height:1.65; opacity:.62; margin:0 0 16px}
+.moods{display:flex; gap:9px; flex-wrap:wrap; margin-bottom:16px}
+.mood{
+  width:52px; height:52px; border-radius:16px; font-size:26px;
+  display:grid; place-items:center; cursor:pointer;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  transition:.2s; font-family:inherit; padding:0;
+}
+.mood:hover{transform:scale(1.08); background:rgba(255,255,255,.09)}
+.mood.is-active{
+  background:rgba(240,198,116,.2);
+  border-color:var(--gold);
+  box-shadow:0 0 24px -6px rgba(240,198,116,.8);
+  transform:scale(1.06);
+}
+textarea{
+  width:100%; min-height:96px; resize:vertical;
+  padding:14px 15px; border-radius:16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.12);
+  color:var(--cream); font-family:inherit; font-size:15.5px; line-height:1.65;
+  outline:none; transition:.2s;
+}
+textarea::placeholder{color:rgba(246,239,227,.32)}
+textarea:focus{border-color:rgba(240,198,116,.6); box-shadow:0 0 0 3px rgba(240,198,116,.12)}
+.emo__actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+.emo__saved{font-size:13px; opacity:.5; margin:12px 0 0; min-height:1em}
 
-  .card.today-card {
-    border: 2px solid #f0c674;
-  }
+/* Кнопки */
+.btn{
+  font-family:inherit; font-weight:600; font-size:15px;
+  padding:13px 24px; border-radius:999px; cursor:pointer;
+  border:1px solid transparent; transition:.22s; letter-spacing:.01em;
+}
+.btn--primary{
+  background:linear-gradient(180deg,#f8dc95,#e2b256);
+  color:#33240a;
+  box-shadow:0 14px 34px -14px rgba(240,198,116,.95);
+}
+.btn--primary:hover{transform:translateY(-2px); box-shadow:0 20px 40px -14px rgba(240,198,116,1)}
+.btn--primary:active{transform:translateY(0)}
+.btn--full{width:100%; text-align:center; padding:16px 24px; font-size:16px}
 
-  .card .date {
-    font-size: 28px;
-    font-weight: bold;
-    display: block;
-  }
+/* Тост */
+.toast{
+  position:fixed; left:50%; bottom:30px; z-index:90;
+  transform:translate(-50%,24px);
+  max-width:calc(100vw - 36px);
+  padding:14px 24px; border-radius:999px;
+  background:rgba(18,42,32,.97);
+  border:1px solid rgba(240,198,116,.42);
+  color:var(--cream); font-size:14.5px; line-height:1.5; text-align:center;
+  box-shadow:0 24px 60px -22px #000;
+  opacity:0; pointer-events:none; transition:.38s cubic-bezier(.2,.9,.3,1.2);
+}
+.toast.is-show{opacity:1; transform:translate(-50%,0)}
 
-  .card .month {
-    font-size: 13px;
-    color: #666;
-  }
+/* Футер */
+.footer{text-align:center; margin-top:56px; font-size:13.5px; line-height:1.9; opacity:.45}
+.footer__heart{color:var(--red); font-size:15px}
 
-  .card .icon {
-    font-size: 32px;
-    margin: 10px 0;
-    display: block;
-  }
+/* Сообщение о закрытом дне */
+.lock-message{
+  position:fixed; bottom:30px; left:50%; z-index:85;
+  transform:translate(-50%, 24px);
+  max-width:calc(100vw - 36px);
+  padding:20px 28px; border-radius:22px;
+  background:rgba(18,42,32,.97);
+  border:1px solid var(--stroke);
+  color:var(--cream); font-size:17.5px; line-height:1.6; text-align:center;
+  box-shadow:0 18px 50px -26px rgba(240,198,116,.95);
+  opacity:0; pointer-events:none;
+  transition:opacity .38s cubic-bezier(.2,.9,.3,1.2), transform .38s cubic-bezier(.2,.9,.3,1.2);
+}
+.lock-message.is-show{opacity:1; transform:translate(-50%, 0)}
 
-  .card .badge {
-    display: inline-block;
-    background: #f0c674;
-    color: #222;
-    font-size: 11px;
-    padding: 2px 6px;
-    border-radius: 4px;
-    margin-bottom: 6px;
+@media (max-width:520px){
+  .wrap{padding:40px 16px 70px}
+  .grid{grid-template-columns:1fr; gap:12px}
+  .card{min-height:120px; padding:15px 16px 13px; border-radius:18px}
+  .card__day{font-size:34px}
+  .card__gift{font-size:26px; margin:11px 0 8px}
+  .cd-num{font-size:24px}
+  .letter{padding:20px 16px; font-size:16.5px}
+  .btn--full{padding:16px 20px; font-size:15px}
+}
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation:none !important;
+    transition:none !important;
   }
-
-  .footer {
-    text-align: center;
-    color: #fff;
-    margin-top: 40px;
-    font-size: 14px;
-  }
-
-  /* Модальное окно */
-  .modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.6);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-  }
-
-  .modal.open {
-    display: flex;
-  }
-
-  .modal-box {
-    background: #fff;
-    color: #222;
-    width: 100%;
-    max-width: 600px;
-    max-height: 85vh;
-    overflow-y: auto;
-    border-radius: 8px;
-    padding: 24px;
-    position: relative;
-  }
-
-  .modal-close {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-    background: none;
-    border: none;
-    font-size: 26px;
-    cursor: pointer;
-    color: #555;
-  }
-
-  .modal-close:hover {
-    color: #000;
-  }
-
-  .modal-box h2 {
-    margin: 0 0 16px;
-    font-size: 22px;
-  }
-
-  .letter {
-    background: #fafafa;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    padding: 15px;
-    margin-bottom: 20px;
-    line-height: 1.6;
-  }
-
-  .gift {
-    background: #f2f6f3;
-    border: 1px solid #c8d8cc;
-    border-radius: 6px;
-    padding: 20px;
-    text-align: center;
-    margin-bottom: 20px;
-  }
-
-  .gift-icon {
-    font-size: 48px;
-    display: block;
-    margin-bottom: 8px;
-  }
-
-  .btn {
-    font-family: inherit;
-    font-size: 15px;
-    padding: 10px 20px;
-    border-radius: 6px;
-    border: 1px solid #2e7d32;
-    background: #2e7d32;
-    color: #fff;
-    cursor: pointer;
-  }
-
-  .btn:hover {
-    background: #256628;
-  }
-
-  .btn-full {
-    width: 100%;
-  }
-
-  .emotions {
-    border-top: 1px solid #ddd;
-    padding-top: 16px;
-  }
-
-  .emotions h3 {
-    margin: 0 0 10px;
-    font-size: 17px;
-  }
-
-  .moods {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
-  }
-
-  .mood {
-    font-size: 22px;
-    width: 44px;
-    height: 44px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    background: #fff;
-    cursor: pointer;
-  }
-
-  .mood.active {
-    border-color: #2e7d32;
-    background: #e3f1e5;
-  }
-
-  textarea {
-    width: 100%;
-    min-height: 80px;
-    padding: 10px;
-    font-family: inherit;
-    font-size: 15px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    resize: vertical;
-    margin-bottom: 10px;
-  }
-
-  .saved-text {
-    font-size: 13px;
-    color: #666;
-    margin: 8px 0 0;
-    min-height: 16px;
-  }
-
-  /* Уведомления */
-  .toast {
-    position: fixed;
-    left: 50%;
-    bottom: 20px;
-    transform: translateX(-50%);
-    background: #222;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 6px;
-    font-size: 14px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s;
-  }
-
-  .toast.show {
-    opacity: 1;
-  }
+}
 </style>
 </head>
 <body>
 
-<div class="container">
-  <header>
-    <h1>Адвент-календарь</h1>
-    <p>Учебный проект</p>
+<main class="wrap">
+
+  <header class="hero">
+    <h1 class="hero__title">Адвент Календарь😊</h1>
+    <p class="hero__sign">для тебя</p>
   </header>
 
-  <div class="today" id="todayText">Сегодня: --/--</div>
+  <section class="countdown-block" id="countdownSection">
+    <div class="countdown" id="countdown">
+      <div class="cd-box"><span class="cd-num" id="cdDate">--/--</span></div>
+    </div>
+  </section>
 
-  <div class="calendar" id="calendar"></div>
+  <section class="grid" id="calendar" aria-label="Календарь подарков"></section>
 
-  <div class="footer">Демонстрационная версия</div>
-</div>
+  <footer class="footer">
+    <p><span class="footer__heart">❤️</span> Волшебство рождества <span class="footer__heart">❤️</span></p>
+  </footer>
 
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <button class="modal-close" id="modalClose" aria-label="Закрыть">&times;</button>
-    <div id="modalContent"></div>
+</main>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-label="Письмо и подарок">
+    <button class="modal__close" data-close aria-label="Закрыть">×</button>
+    <div id="modalInner"></div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<script>
-const DAYS = [
-  { date: 21, emoji: '🍫', title: 'День 1', letter: '', giftEmoji: '🍫' },
-  { date: 22, emoji: '📒', title: 'День 2', letter: '', giftEmoji: '📒' },
-  { date: 23, emoji: '🕯️', title: 'День 3', letter: '', giftEmoji: '🕯️' },
-  { date: 24, emoji: '✨', title: 'День 4', letter: '', giftEmoji: '✨' },
-  { date: 25, emoji: '🧸', title: 'День 5', letter: '', giftEmoji: '🧸' },
-  { date: 26, emoji: '🎀', title: 'День 6', letter: '', giftEmoji: '🎀' },
-  { date: 27, emoji: '🎟️', title: 'День 7', letter: '', giftEmoji: '🎟️' },
-  { date: 28, emoji: '🏠', title: 'День 8', letter: '', giftEmoji: '🎁', final: true }
-];
+<div class="lock-message" id="lockMessage"></div>
 
-const MOODS = ['😍', '🥰', '🥺', '😂', '🔥', '😘', '🤪'];
+<script>
+const MOODS = ["😍","🥰","🥺","😂","🔥","😘","🤪"];
+
+const DAYS = [
+  { date: 21, emoji: "🍫", title: "День 1", letter: "", giftEmoji: "🍫", giftTitle: "", gift: "" },
+  { date: 22, emoji: "📒", title: "День 2", letter: "", giftEmoji: "📒", giftTitle: "", gift: "" },
+  { date: 23, emoji: "🕯️", title: "День 3", letter: "", giftEmoji: "🕯️", giftTitle: "", gift: "" },
+  { date: 24, emoji: "✨", title: "День 4", letter: "", giftEmoji: "✨", giftTitle: "", gift: "" },
+  { date: 25, emoji: "🧸", title: "День 5", letter: "", giftEmoji: "🧸", giftTitle: "", gift: "" },
+  { date: 26, emoji: "🎀", title: "День 6", letter: "", giftEmoji: "🎀", giftTitle: "", gift: "" },
+  { date: 27, emoji: "🎟️", title: "День 7", letter: "", giftEmoji: "🎟️", giftTitle: "", gift: "" },
+  { date: 28, emoji: "🏠", title: "День 8", letter: "", giftEmoji: "🎁", giftTitle: "", gift: "", final: true }
+];
 
 const YEAR = new Date().getFullYear();
 const MONTH = 11;
-const params = new URLSearchParams(location.search);
-const ADMIN = params.get('admin') === '1';
 
-const STORE_KEY = 'advent_calendar';
-let store = { opened: [], emotions: {} };
+const urlParams = new URLSearchParams(window.location.search);
+const ADMIN_MODE = urlParams.get("admin") === "1";
 
-try {
-  const raw = JSON.parse(localStorage.getItem(STORE_KEY));
-  if (raw && Array.isArray(raw.opened) && raw.emotions) {
-    store = raw;
-  }
-} catch (e) {}
-
-function saveStore() {
-  localStorage.setItem(STORE_KEY, JSON.stringify(store));
+function dateOf(dayNum){
+  return new Date(YEAR, MONTH, dayNum, 0, 0, 0, 0);
 }
-
-function isUnlocked(day) {
-  if (ADMIN) return true;
-  const d = new Date(YEAR, MONTH, day, 0, 0, 0);
-  return Date.now() >= d.getTime();
+function isUnlocked(dayNum){
+  if(ADMIN_MODE) return true;
+  return Date.now() >= dateOf(dayNum).getTime();
 }
-
-function isToday(day) {
+function isToday(dayNum){
   const now = new Date();
-  return now.getFullYear() === YEAR && now.getMonth() === MONTH && now.getDate() === day;
+  return now.getFullYear() === YEAR && now.getMonth() === MONTH && now.getDate() === dayNum;
 }
 
-function isOpened(day) {
-  return store.opened.includes(day);
+const STORE_KEY = "advent_calendar";
+let store = loadStore();
+
+function loadStore(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY));
+    if(raw && Array.isArray(raw.opened) && raw.emotions) return raw;
+  }catch(e){}
+  return { opened: [], emotions: {} };
+}
+function persist(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){}
+}
+function isOpened(dayNum){
+  return store.opened.includes(dayNum);
+}
+function markOpened(dayNum){
+  if(!isOpened(dayNum)){ store.opened.push(dayNum); persist(); }
 }
 
-function showToast(text) {
-  const el = document.getElementById('toast');
-  el.textContent = text;
-  el.classList.add('show');
-  clearTimeout(el.timer);
-  el.timer = setTimeout(() => el.classList.remove('show'), 2500);
+const $ = (sel, root=document) => root.querySelector(sel);
+
+function escapeHtml(str){
+  const map = { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" };
+  return String(str).replace(/[&<>"']/g, ch => map[ch]);
 }
 
-function updateToday() {
+let toastTimer = null;
+function showToast(msg){
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("is-show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("is-show"), 3200);
+}
+
+let lockMsgTimer = null;
+function showLockedTooltip(msg){
+  const el = $("#lockMessage");
+  el.textContent = msg;
+  el.classList.add("is-show");
+  clearTimeout(lockMsgTimer);
+  lockMsgTimer = setTimeout(() => el.classList.remove("is-show"), 3400);
+}
+
+function renderDate(){
   const now = new Date();
-  const d = String(now.getDate()).padStart(2, '0');
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  document.getElementById('todayText').textContent = 'Сегодня: ' + d + '/' + m;
+  const day = String(now.getDate()).padStart(2, "0");
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  $("#cdDate").textContent = day + "/" + month;
 }
+renderDate();
+setInterval(renderDate, 60000);
 
-function renderCalendar() {
-  const box = document.getElementById('calendar');
-  box.innerHTML = '';
+function renderCalendar(){
+  const grid = $("#calendar");
+  grid.innerHTML = "";
 
-  DAYS.forEach((item, index) => {
-    const unlocked = isUnlocked(item.date);
-    const opened = isOpened(item.date);
-    const today = isToday(item.date);
+  DAYS.forEach((d, i) => {
+    const unlocked = isUnlocked(d.date);
+    const opened = isOpened(d.date);
+    const today = isToday(d.date);
 
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'card';
-    if (!unlocked) card.classList.add('locked');
-    if (opened) card.classList.add('opened');
-    if (today && unlocked) card.classList.add('today-card');
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "card"
+      + (unlocked ? " is-unlocked" : " is-locked")
+      + (opened ? " is-opened" : "")
+      + (today && unlocked ? " is-today" : "");
 
-    let icon = '🔒';
-    if (unlocked) icon = opened ? '✓' : item.emoji;
+    let icon = "🔒";
+    if(unlocked) icon = opened ? "✓" : d.emoji;
+    if(opened && d.final) icon = "✓";
 
-    card.innerHTML =
-      (today && unlocked ? '<span class="badge">сегодня</span>' : '') +
-      '<span class="date">' + item.date + '</span>' +
-      '<span class="month">декабря</span>' +
-      '<span class="icon">' + icon + '</span>';
+    card.innerHTML = `
+      ${today && unlocked ? '<span class="card__badge">сегодня</span>' : ''}
+      <div>
+        <span class="card__day">${d.date}</span>
+        <span class="card__mon">декабря</span>
+      </div>
+      <div class="card__gift">${icon}</div>
+      <div class="card__cap"></div>
+    `;
 
-    card.onclick = function () {
-      if (!unlocked) {
-        showToast('Этот день ещё закрыт');
-        return;
-      }
-      openModal(index);
-    };
-
-    box.appendChild(card);
+    card.addEventListener("click", () => handleCardClick(i, card));
+    grid.appendChild(card);
   });
 }
 
-function openModal(index) {
-  const item = DAYS[index];
-  const modal = document.getElementById('modal');
-  const content = document.getElementById('modalContent');
-
-  let html = '<h2>' + item.title + ' (' + item.date + ' декабря)</h2>';
-
-  if (item.letter && item.letter.trim()) {
-    const paragraphs = item.letter.split('\n\n').map(p => '<p>' + p.replace(/\n/g, '<br>') + '</p>').join('');
-    html += '<div class="letter">' + paragraphs + '</div>';
-  }
-
-  if (isOpened(item.date)) {
-    html += '<div class="gift"><span class="gift-icon">' + item.giftEmoji + '</span></div>';
-    html += renderEmotions(item);
-  } else {
-    html += '<button class="btn btn-full" id="openGiftBtn">Открыть подарок 🎁</button>';
-  }
-
-  content.innerHTML = html;
-
-  if (!isOpened(item.date)) {
-    document.getElementById('openGiftBtn').onclick = function () {
-      store.opened.push(item.date);
-      saveStore();
-      renderCalendar();
-      openModal(index);
-      showToast('Подарок открыт');
-    };
-  } else {
-    bindEmotions(item);
-  }
-
-  modal.classList.add('open');
+let lastUnlockedKey = "";
+function unlockedKey(){
+  return DAYS.map(d => isUnlocked(d.date) ? "1" : "0").join("");
 }
 
-function renderEmotions(item) {
-  const saved = store.emotions[item.date] || { mood: [], text: '' };
-  const moodsHtml = MOODS.map(m =>
-    '<button type="button" class="mood' + (saved.mood.includes(m) ? ' active' : '') + '" data-mood="' + m + '">' + m + '</button>'
-  ).join('');
-
-  return (
-    '<div class="emotions">' +
-      '<h3>Настроение</h3>' +
-      '<div class="moods" id="moodsBox">' + moodsHtml + '</div>' +
-      '<textarea id="emotionText" placeholder="Комментарий...">' + (saved.text || '') + '</textarea>' +
-      '<button class="btn" id="saveEmotionBtn">Сохранить</button>' +
-      '<p class="saved-text" id="savedLabel"></p>' +
-    '</div>'
-  );
+function handleCardClick(i, cardEl){
+  const d = DAYS[i];
+  if(!isUnlocked(d.date)){
+    cardEl.classList.remove("is-shake");
+    void cardEl.offsetWidth;
+    cardEl.classList.add("is-shake");
+    showLockedTooltip(randomLockMessage());
+    return;
+  }
+  openModal(i);
 }
 
-function bindEmotions(item) {
-  const saved = store.emotions[item.date] || { mood: [], text: '' };
-  let currentMoods = saved.mood.slice();
+const LOCK_MESSAGES = [
+  "Не-не-не, пока нельзя 😜",
+  "Проверь в другой день 😁",
+  "Подарок ещё закрыт"
+];
+function randomLockMessage(){
+  return LOCK_MESSAGES[Math.floor(Math.random() * LOCK_MESSAGES.length)];
+}
 
-  const moodsBox = document.getElementById('moodsBox');
-  moodsBox.onclick = function (e) {
-    const btn = e.target.closest('.mood');
-    if (!btn) return;
+const modal = $("#modal");
+const modalInner = $("#modalInner");
+let currentDayIndex = null;
+let currentMood = [];
+
+function openModal(i){
+  currentDayIndex = i;
+  const d = DAYS[i];
+  const saved = store.emotions[d.date];
+  currentMood = saved && Array.isArray(saved.mood) ? saved.mood.slice() : [];
+
+  const paragraphs = d.letter
+    .split("\n\n")
+    .filter(p => p.trim())
+    .map(p => "<p>" + escapeHtml(p).replace(/\n/g, "<br>") + "</p>")
+    .join("");
+
+  modalInner.innerHTML = `
+    <div class="m-head">
+      <span class="chip">${d.date} декабря</span>
+      <h2 class="m-title">${escapeHtml(d.title)}</h2>
+    </div>
+
+    <div class="letter">${paragraphs}</div>
+
+    <div class="gift-zone" id="giftZone"></div>
+  `;
+
+  renderGiftZone(i);
+
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  modal.querySelector(".modal__box").scrollTop = 0;
+}
+
+function closeModal(){
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  currentDayIndex = null;
+}
+
+function renderGiftZone(i){
+  const d = DAYS[i];
+  const zone = $("#giftZone");
+  if(!zone) return;
+
+  if(isOpened(d.date)){
+    zone.innerHTML = `
+      <div class="gift-reveal">
+        <span class="gift-reveal__emoji">${d.giftEmoji}</span>
+        ${d.giftTitle ? `<p class="gift-reveal__label">${escapeHtml(d.giftTitle)}</p>` : ''}
+        ${d.gift ? `<p class="gift-reveal__text">${escapeHtml(d.gift)}</p>` : ''}
+      </div>
+      ${emotionsHTML(d)}
+    `;
+    bindEmotions(d);
+  } else {
+    zone.innerHTML = `
+      <button class="btn btn--primary btn--full" id="revealBtn" type="button">
+        Открыть подарок 🎁
+      </button>
+    `;
+    $("#revealBtn").addEventListener("click", () => revealGift(i));
+  }
+}
+
+function revealGift(i){
+  const d = DAYS[i];
+  markOpened(d.date);
+  renderGiftZone(i);
+  renderCalendar();
+
+  const zone = $("#giftZone");
+  if(zone){
+    setTimeout(() => {
+      zone.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }, 80);
+  }
+  showToast("Подарок открыт!");
+}
+
+function emotionsHTML(d){
+  const saved = store.emotions[d.date];
+  const savedMoods = saved && Array.isArray(saved.mood) ? saved.mood : [];
+  const moods = MOODS.map(m =>
+    `<button class="mood${savedMoods.includes(m) ? " is-active" : ""}"
+             data-mood="${m}" type="button" aria-label="настроение ${m}">${m}</button>`
+  ).join("");
+
+  return `
+    <div class="emo">
+      <h3 class="emo__title">Твои эмоции 💌</h3>
+      <p class="emo__hint">Выбери одно или несколько настроений и напиши пару слов — это сохранится в браузере.</p>
+      <div class="moods" id="moods">${moods}</div>
+      <textarea id="emoText" maxlength="600"
+        placeholder="Поделись впечатлениями...">${saved ? escapeHtml(saved.text) : ""}</textarea>
+      <div class="emo__actions">
+        <button class="btn btn--primary" id="emoSave" type="button">Сохранить</button>
+      </div>
+      <p class="emo__saved" id="emoSaved">${saved ? "Сохранено " + formatDate(saved.ts) : ""}</p>
+    </div>
+  `;
+}
+
+function bindEmotions(d){
+  const moodsBox = $("#moods");
+  const textarea = $("#emoText");
+
+  moodsBox.addEventListener("click", e => {
+    const btn = e.target.closest(".mood");
+    if(!btn) return;
     const m = btn.dataset.mood;
-    if (currentMoods.includes(m)) {
-      currentMoods = currentMoods.filter(x => x !== m);
-      btn.classList.remove('active');
+    if(currentMood.includes(m)){
+      currentMood = currentMood.filter(x => x !== m);
+      btn.classList.remove("is-active");
     } else {
-      currentMoods.push(m);
-      btn.classList.add('active');
+      currentMood.push(m);
+      btn.classList.add("is-active");
     }
-  };
+  });
 
-  document.getElementById('saveEmotionBtn').onclick = function () {
-    const text = document.getElementById('emotionText').value.trim();
-    store.emotions[item.date] = {
-      mood: currentMoods,
-      text: text
-    };
-    saveStore();
-    document.getElementById('savedLabel').textContent = 'Сохранено';
-    showToast('Сохранено');
-  };
+  $("#emoSave").addEventListener("click", () => {
+    saveEmotion(d, textarea.value, currentMood);
+    showToast("Спасибо😇");
+  });
 }
 
-function closeModal() {
-  document.getElementById('modal').classList.remove('open');
+function saveEmotion(d, text, mood){
+  store.emotions[d.date] = {
+    mood: mood.slice(),
+    text: (text || "").trim(),
+    ts: Date.now()
+  };
+  persist();
+  const label = $("#emoSaved");
+  if(label) label.textContent = "Сохранено " + formatDate(Date.now());
 }
 
-document.getElementById('modalClose').onclick = closeModal;
-document.getElementById('modal').onclick = function (e) {
-  if (e.target.id === 'modal') closeModal();
-};
+function formatDate(ts){
+  return new Date(ts).toLocaleString("ru-RU", {
+    day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"
+  });
+}
 
-document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') closeModal();
+modal.addEventListener("click", e => {
+  if(e.target.closest("[data-close]")) closeModal();
+});
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
 });
 
-updateToday();
-setInterval(updateToday, 60000);
-renderCalendar();
-</script>
+if(ADMIN_MODE){
+  const countdownSection = $("#countdownSection");
+  if(countdownSection){
+    countdownSection.innerHTML = '<p style="text-align:center; color:var(--gold); font-size:12px; letter-spacing:.1em; text-transform:uppercase; opacity:.7">🔓 Admin Mode — Все дни открыты</p>';
+  }
+}
 
+renderCalendar();
+lastUnlockedKey = unlockedKey();
+
+setInterval(() => {
+  const key = unlockedKey();
+  if(key !== lastUnlockedKey){
+    lastUnlockedKey = key;
+    renderCalendar();
+    showToast("Новый день открылся! 🎁");
+  }
+}, 60000);
+</script>
 </body>
 </html>
