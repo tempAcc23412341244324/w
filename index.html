@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#07130f" />
-<title>Рождественский календарь 🎄</title>
+<title>Рождественский календарь </title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Christmas+Script+Air&family=Marck+Script&display=swap" rel="stylesheet">
@@ -355,8 +355,8 @@ textarea:focus{border-color:rgba(240,198,116,.6); box-shadow:0 0 0 3px rgba(240,
 <main class="wrap">
 
   <header class="hero">
-    <h1 class="hero__title">Адвент Календарь😊</h1>
-    <p class="hero__sign">для тебя</p>
+    <h1 class="hero__title">Адвент Календарь</h1>
+    <p class="hero__sign"></p>
   </header>
 
   <section class="countdown-block" id="countdownSection">
@@ -367,9 +367,6 @@ textarea:focus{border-color:rgba(240,198,116,.6); box-shadow:0 0 0 3px rgba(240,
 
   <section class="grid" id="calendar" aria-label="Календарь подарков"></section>
 
-  <footer class="footer">
-    <p><span class="footer__heart">❤️</span> Волшебство рождества <span class="footer__heart">❤️</span></p>
-  </footer>
 
 </main>
 
@@ -524,9 +521,9 @@ function handleCardClick(i, cardEl){
 }
 
 const LOCK_MESSAGES = [
-  "Не-не-не, пока нельзя 😜",
-  "Проверь в другой день 😁",
-  "Подарок ещё закрыт"
+  "закрыто",
+  "нельзя",
+  "просто заглушка"
 ];
 function randomLockMessage(){
   return LOCK_MESSAGES[Math.floor(Math.random() * LOCK_MESSAGES.length)];
@@ -628,11 +625,11 @@ function emotionsHTML(d){
 
   return `
     <div class="emo">
-      <h3 class="emo__title">Твои эмоции 💌</h3>
-      <p class="emo__hint">Выбери одно или несколько настроений и напиши пару слов — это сохранится в браузере.</p>
+      <h3 class="emo__title">эмодзи </h3>
+      <p class="emo__hint">Выбор эмодзи:</p>
       <div class="moods" id="moods">${moods}</div>
       <textarea id="emoText" maxlength="600"
-        placeholder="Поделись впечатлениями...">${saved ? escapeHtml(saved.text) : ""}</textarea>
+        placeholder="поделиться">${saved ? escapeHtml(saved.text) : ""}</textarea>
       <div class="emo__actions">
         <button class="btn btn--primary" id="emoSave" type="button">Сохранить</button>
       </div>
@@ -660,7 +657,7 @@ function bindEmotions(d){
 
   $("#emoSave").addEventListener("click", () => {
     saveEmotion(d, textarea.value, currentMood);
-    showToast("Спасибо😇");
+    showToast("thx");
   });
 }
 
